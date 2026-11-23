@@ -1,211 +1,229 @@
+
+<div align="center">
+
 # 💅 NailNaeil
 
-> 나만의 네일 스타일을 찾고, 예약하고, 공유하는 네일 서비스 앱
+### Your Nails, Your Style
+
+**나만의 네일 디자인을 찾고, 견적을 비교하고, 예약하는 네일 서비스**
 
 <br>
 
-## 👥 팀원 소개
-
-| 이름  | 역할             | GitHub                               |
-|-----|----------------|--------------------------------------|
-| 이원영 | Android-Leader | [@sjieys](https://github.com/sjieys) |
-| 성가윤 | Android        | [@yunviia](https://github.com/yunviia)   |
-| 배재경 | Android        | [@Jaekyung](https://github.com/Jaekyung)          |
-| 유예은 | Android        | [@Yeeun102](https://github.com/Yeeun102)            |
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
+![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Hilt](https://img.shields.io/badge/Hilt-4285F4?style=for-the-badge&logo=google&logoColor=white)
+![Retrofit](https://img.shields.io/badge/Retrofit-48B983?style=for-the-badge&logo=square&logoColor=white)
 
 <br>
 
-## 🛠 기술 스택
+**Nail Project | Android Team**
 
-| 구분 | 내용 |
-|------|------|
-| 언어 | Kotlin |
-| 아키텍처 | MVVM |
-| UI | XML View, Material Design 3 |
-| Async | Coroutines + Flow |
-| Network | Retrofit2 + OkHttp3 |
-| Image | Glide |
-| DI | Hilt |
-| 최소 SDK | API 24 (Android 7.0) |
-| 타겟 SDK | API 36 |
+
+</div>
+
+---
+
+## 💗 About NailNaeil
+
+**NailNaeil(네일내일)**은 사용자가 원하는 네일 디자인을 업로드하고, 여러 네일샵의 견적을 비교하여 예약할 수 있도록 돕는 Android 서비스입니다.
+
+디자인 탐색부터 견적 요청, 네일샵 선택, 예약 관리까지 하나의 흐름으로 연결합니다.
 
 <br>
 
-## 📁 프로젝트 폴더 구조
+## ✨ Key Features
 
+| 기능 | 설명 |
+|---|---|
+| 🔐 **Authentication** | 회원가입, 로그인 및 온보딩 |
+| 🏠 **Home** | 네일 디자인 탐색 및 주요 기능 접근 |
+| 🎨 **Design Magazine** | 다양한 네일 디자인 탐색 |
+| 📸 **Estimate Request** | 원하는 디자인 사진 업로드 및 견적 요청 |
+| 💌 **Estimate Management** | 네일샵별 견적 응답 및 상태 확인 |
+| 📍 **Shop Details** | 네일샵 상세 정보 및 견적 비교 |
+| 📅 **Reservation** | 예약 내역 확인 및 변경·취소 |
+| 👤 **My Page** | 사용자 정보 관리 (기존 README 기준 미완성) |
+
+<br>
+
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+|---|---|
+| **Language** | Kotlin |
+| **Platform** | Android |
+| **Architecture** | MVVM |
+| **UI** | XML View, Material Design 3 |
+| **Asynchronous** | Coroutines, Flow |
+| **Networking** | Retrofit2, OkHttp3 |
+| **Dependency Injection** | Hilt |
+| **Image Loading** | Glide |
+| **Build Tool** | Gradle |
+| **Collaboration** | Git, GitHub |
+
+**SDK:** Min SDK 24 / Target SDK 36
+
+<br>
+
+## 📱 Service Flow
+
+```text
+[회원가입 / 로그인]
+        │
+        ▼
+      [홈]
+        │
+        ├── 디자인 매거진
+        ├── 주소 설정
+        │
+        ▼
+    [견적 요청]
+        │
+        ├── 01. 디자인 사진 업로드
+        ├── 02. 시술 및 견적 정보 입력
+        ├── 03. 탐색 범위 지정
+        └── 04. 최종 확인
+        │
+        ▼
+      [견적함]
+        │
+        ├── 요청 및 응답 상태 확인
+        ├── 네일샵 견적 비교
+        └── 네일샵 상세 정보
+        │
+        ▼
+     [예약 관리]
+        │
+        ├── 확정된 예약
+        ├── 예약 변경 / 취소
+        └── 지난 예약
 ```
+
+<br>
+
+## 📁 Project Structure
+
+주요 아키텍처 구성은 다음과 같습니다.
+
+```text
 com.example.nailnaeil/
+├── ui/
+│   ├── login/          # 로그인 화면 및 ViewModel
+│   ├── home/           # 홈 화면 및 ViewModel
+│   └── common/         # 공통 UI
 │
-├── ui/                         # UI 레이어
-│   ├── login/
-│   │   ├── LoginActivity.kt
-│   │   └── LoginViewModel.kt
-│   ├── home/
-│   │   ├── HomeActivity.kt
-│   │   └── HomeViewModel.kt
-│   └── common/                 # 공통 UI 컴포넌트
+├── data/
+│   ├── repository/     # Repository 구현
+│   ├── remote/         # API 및 DTO
+│   └── local/          # 로컬 데이터 영역
 │
-├── data/                       # 데이터 레이어
-│   ├── repository/
-│   │   └── UserRepository.kt
-│   ├── remote/
-│   │   ├── ApiService.kt
-│   │   └── dto/
-│   └── local/                  # 추후 추가
+├── domain/
+│   └── model/          # 도메인 모델
 │
-├── domain/                     # 비즈니스 규칙 (필요 시 추가)
-│   └── model/
-│
-└── util/                       # 공통 유틸
-    ├── Extensions.kt
-    └── Constants.kt
+└── util/               # 공통 유틸리티
 ```
 
 <br>
 
-## 📐 컨벤션
+## 👥 Team Members
 
-### 브랜치 전략
-
-```
-main         ← 배포 브랜치
-develop      ← 통합 브랜치
-feat/#이슈번호-기능명   ← 기능 개발
-fix/#이슈번호-버그명    ← 버그 수정
-```
-
-### 커밋 메시지
-
-```
-feat: 새로운 기능 추가 (#Issue 번호)
-fix: 버그 수정 (#Issue 번호)
-refactor: 코드 리팩토링 (#Issue 번호)
-style: 코드 포맷팅, 세미콜론 누락 등 (#Issue 번호)
-chore: 빌드 설정, 패키지 매니저 수정 (#Issue 번호)
-docs: 문서 수정 (#Issue 번호)
-test: 테스트 코드 (#Issue 번호)
-```
-
-예시: `feat: 로그인 화면 네이버 소셜 로그인 추가 (#2)`
-
-### 코드 컨벤션
-
-- **파일명**: PascalCase (`LoginActivity.kt`)
-- **변수/함수**: camelCase (`userName`, `fetchUserInfo()`)
-- **상수**: UPPER_SNAKE_CASE (`BASE_URL`)
-- **리소스 ID**: snake_case (`btn_login`, `tv_title`)
-
-### PR 규칙
-
-- PR 제목: `[feat] 로그인 화면 구현`
-- 최소 1명 이상 코드 리뷰 후 merge
-- PR 템플릿 필수 작성
+| Name | Role | GitHub |
+|---|---|---|
+| 이원영 | Android Leader | [@sjieys](https://github.com/sjieys) |
+| 성가윤 | Android Developer | [@yunviia](https://github.com/yunviia) |
+| 배재경 | Android Developer | [@jaekyung10](https://github.com/jaekyung10) |
+| 유예은 | Android Developer | [@Yeeun102](https://github.com/Yeeun102) |
 
 <br>
 
-## ⚙️ 빌드 및 실행 방법
+## 🚀 Getting Started
 
-### 요구사항
+### Requirements
 
 - Android Studio Meerkat 이상
-- JDK 11 이상
 - Android SDK 36
+- 프로젝트 Gradle 설정에 호환되는 JDK
 
-### 실행 순서
+### Installation
+
+**1. Clone Repository**
 
 ```bash
-# 1. 레포지토리 클론
-git clone https://github.com/Nail-Project/nail-naeil-FE/
+git clone https://github.com/Nail-Project/nail-naeil-FE.git
+cd nail-naeil-FE
+```
 
-# 2. Android Studio에서 프로젝트 열기
+**2. Open in Android Studio**
 
-# 3. local.properties에 API 키 설정 (필요 시)
+프로젝트를 Android Studio에서 열고 Gradle Sync를 진행합니다.
+
+**3. Configure API Keys**
+
+필요한 경우 `local.properties`에 환경 설정을 추가합니다.
+
+```properties
 NAVER_CLIENT_ID=your_client_id
 NAVER_CLIENT_SECRET=your_client_secret
+```
 
-# 4. Run 'app' (Shift + F10)
+실제 API 설정값은 공개 레포지토리에 업로드하지 않습니다.
+
+**4. Build & Run**
+
+Android 에뮬레이터 또는 실제 기기에서 `app` 모듈을 실행합니다.
+
+<br>
+
+## 🌿 Git Branch Strategy
+
+| Branch | Description |
+|---|---|
+| `main` | 배포 브랜치 |
+| `develop` | 통합 개발 브랜치 |
+| `feat/#issue-feature` | 신규 기능 개발 |
+| `fix/#issue-bug` | 버그 수정 |
+
+<br>
+
+## 📝 Commit Convention
+
+| Type | Description |
+|---|---|
+| `feat` | 새로운 기능 추가 |
+| `fix` | 버그 수정 |
+| `refactor` | 코드 리팩터링 |
+| `style` | 코드 스타일 수정 |
+| `chore` | 설정 및 기타 작업 |
+| `docs` | 문서 수정 |
+| `test` | 테스트 코드 추가 |
+
+**Example**
+
+```text
+feat: 로그인 화면 구현 (#2)
+fix: 예약 화면 오류 수정 (#5)
+refactor: ViewModel 로직 분리 (#8)
 ```
 
 <br>
 
-## 📱 화면 목록 & 플로우
+## 🤝 Collaboration Rules
 
-```
-[앱 시작]
-    │
-    ▼
-1. 회원가입 / 로그인  ──────회원가입(최초가입) 시─────▶ 온보딩 화면
-    │
-    ▼
-2. 메인 화면
-    ├──▶ 2.1 디자인 올리고 견적 받기 ───────────▶ [3. 견적받기로 이동]
-    ├──▶ 2.2 주소 설정
-    └──▶ 2.3 디자인 매거진
+- `main` / `develop` 브랜치 직접 push 지양
+- Issue 기반 기능 브랜치 생성
+- Pull Request 템플릿 작성
+- 최소 1명 이상의 코드 리뷰 후 병합
+- Kotlin 네이밍 컨벤션 준수
+- 공통 코드 및 컴포넌트 변경 시 팀원 공유
 
-[3. 견적받기] (2.1에서 클릭 시 이동)
-    │
-    ▼
-  1단계 사진 업로드
-    │
-    ▼
-  2단계 견적 정보 입력
-    │
-    ▼
-  3단계 탐색 범위 지정
-    │
-    ▼
-  4단계 확인
-    ├── 1. 설정 확인
-    ├── 2. 요청사항 더보기
-    ├── 3. 요청사항 변경
-    ├── 4. 일정 변경
-    ├── 5. 제거 변경
-    ├── 6. 시술 부위 변경
-    ├── 7. 샵 범위 변경
-    └── 8. 확인 메시지 ───▶ [4. 견적함]
+---
 
-4. 견적함
-    ├──▶ 4.1 응답 상태 확인 목록 페이지
-    │        ├── 4.1.1 전체 탭
-    │        └── 4.1.2 진행중 탭
-    │              │ 카드 클릭
-    │              ▼
-    └──▶ 4.2 하나의 견적에 대한 응답 상태 확인
-             ├── 4.2.1 응답 안 한 네일샵 카드 (평균 응답시간 / 샵 이름 / 평점 / 응답 대기중)
-             └── 4.2.2 응답한 네일샵 카드 (샵 이름 / 평점 / 내 위치로부터 거리 / 가격 / 코멘트 / 예약 가능일 / 상세보기 / 예약하기)
-                      │
-                      ▼ 4.2.3 상세보기 버튼 클릭
-              네일샵 상세 페이지
+<div align="center">
 
-5. 예약
-    ├──▶ 5.1 확정된 예약 탭 (자세히 보기 / 예약 변경·취소 버튼)
-    │        │
-    │        ▼ 5.1.1 자세히 보기 페이지
-    │        ├── 5.1.1.1 예약 취소 버튼 ───▶ 바텀시트로 예약 취소 관련 정보 적기
-    │        └── 5.1.1.2 예약 변경 버튼 ───▶ 5.1.2 예약 변경 페이지 (예약 변경 안내 모달)
-    │
-    └──▶ 5.2 지난 예약 탭
-             ├── 시술 완료된 견적
-             └── 취소된 견적
+### 💅 NailNaeil
 
-6. 마이페이지 (미완)
-```
+**Find Your Style, Make Your Nails.**
 
-| 화면 이름              | 스크린 ID                | 진입 경로                        | 담당자   |
-|--------------------|-----------------------|------------------------------|-------|
-| 로그인/회원가입 화면        | AuthScreen            | 앱 최초 진입                      | 🔲 A   |
-| 홈 화면               | HomeScreen            | 로그인 완료 후                     | 🔲 A   |
-| 주소 설정 화면           | AddressScreen         | 홈 화면에서 진입                    | 🔲 A   |
-| 디자인 매거진 화면         | MagazineScreen        | 홈 화면에서 진입                    | 🔲 A   |
-| 견적받기 - 사진 업로드      | EstimateStep1Screen   | 홈 화면(디자인 올리기)에서 진입          | 🔲 B   |
-| 견적받기 - 견적 정보 입력    | EstimateStep2Screen   | 사진 업로드 다음 단계                 | 🔲 B   |
-| 견적받기 - 탐색 범위 지정    | EstimateStep3Screen   | 견적 정보 입력 다음 단계              | 🔲 B   |
-| 견적받기 - 확인/수정       | EstimateStep4Screen   | 탐색 범위 지정 다음 단계              | 🔲 B   |
-| 견적함 - 응답 목록        | EstimateListScreen    | 홈/탭 내비게이션에서 진입              | 🔲 C   |
-| 견적함 - 응답 상세        | EstimateDetailScreen  | 견적함 목록 카드 클릭 시              | 🔲 C   |
-| 네일샵 상세 화면          | ShopDetailScreen      | 응답 상세의 상세보기 버튼 클릭 시        | 🔲 C   |
-| 예약 - 확정된 예약 탭      | ReservationScreen     | 견적/홈 화면에서 진입                | 🔲 D   |
-| 예약 - 자세히 보기        | ReservationDetailScreen | 확정된 예약 카드의 자세히 보기 클릭 시    | 🔲 D   |
-| 예약 - 예약 변경         | ReservationEditScreen | 자세히 보기의 예약 변경 버튼 클릭 시      | 🔲 D   |
-| 예약 - 지난 예약 탭       | PastReservationScreen | 예약 화면 탭 전환                   | 🔲 D   |
-| 마이페이지 화면 (미완)      | MyPageScreen          | 홈 화면에서 진입                    | 🔲 D  |
+Made with 💗 by **Nail Project**
+
+</div>
